@@ -42,7 +42,7 @@ const chapters = [
     title: "What's",
     accent: "next?",
     description:
-      "With my service complete, I'm focused on software development full time: building projects, earning certifications (COITB HTML & CSS, JavaScript, MySQL and React in 2026), and finding a team to build with. I also plan on pursuing a college degree, taking classes in my freetime.",
+      "With my service complete, I'm focused on software development full time: building projects, earning certifications (COITB HTML & CSS, JavaScript, MySQL and React in 2026), and finding a team to build with. I also plan on pursuing a college degree, taking classes in my free time.",
   },
 ];
 

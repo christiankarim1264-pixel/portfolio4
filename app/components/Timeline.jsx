@@ -82,7 +82,7 @@ const milestones = [
     description:
       "I picked up Sergeant in March, earned COITB certifications in HTML & CSS, JavaScript, MySQL and React, built my wedding website and an interactive 3D portfolio, and was honorably discharged in December.",
     milestone: "Software Developer",
-    details: "Promoted to Sergeant, four COITB certifications, two new full-stack projects, and an honorable discharge.",
+    details: "Promoted to Sergeant, four COITB certifications, two new projects, and an honorable discharge.",
     skills: ["React", "Next.js", "TypeScript"],
   },
 ];

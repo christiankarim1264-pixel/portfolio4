@@ -39,3 +39,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# AI assistant files (Next.js dev re-creates AGENTS.md)
+AGENTS.md
+CLAUDE.md
+.claude/
+.agents/
