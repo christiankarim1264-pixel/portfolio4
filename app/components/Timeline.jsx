@@ -550,17 +550,17 @@ const path = `M 0 ${centerY} ${wavePath}`;
                   >
                     <stop
                       offset="0%"
-                      stopColor="#b58b65"
+                      stopColor="#003459"
                     />
 
                     <stop
                       offset="60%"
-                      stopColor="#e5b98d"
+                      stopColor="#00A8E8"
                     />
 
                     <stop
                       offset="100%"
-                      stopColor="#fff0d8"
+                      stopColor="#FFFFFF"
                     />
                   </linearGradient>
 

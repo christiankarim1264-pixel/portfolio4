@@ -105,7 +105,7 @@ function ProjectCard({
       <div
         className="project-thumbnail"
         style={{
-          backgroundImage: `url("${project.image}"), linear-gradient(135deg, #342319, #9c7654)`,
+          backgroundImage: `url("${project.image}"), linear-gradient(135deg, #00171F, #003459)`,
         }}
       >
 
