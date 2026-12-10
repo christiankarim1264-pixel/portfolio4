@@ -2,7 +2,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { CSSProperties } from "react";
+import type { CSSProperties, MouseEvent } from "react";
 
 /* ========================================
    PROJECT DATA
@@ -14,6 +14,7 @@ type Project = {
   title: string;
   description: string;
   image: string;
+  href: string;
   video?: string;
   technologies: string[];
 };
@@ -25,6 +26,7 @@ const projects: Project[] = [
     title: "3D Portfolio",
     description: "A 3D office with a chess bot that plays like me.",
     image: "/images/projects/3d-portfolio.png",
+    href: "https://christiankarim.dev",
     technologies: ["Next.js", "Spline"],
   },
   {
@@ -32,6 +34,7 @@ const projects: Project[] = [
     title: "Wedding Website",
     description: "Live on Vercel, with RSVPs saved in Neon.",
     image: "/images/projects/wedding.png",
+    href: "https://christianandraakel.com",
     technologies: ["Next.js", "Neon", "Vercel"],
   },
   {
@@ -39,6 +42,7 @@ const projects: Project[] = [
     title: "The Beans Place",
     description: "A coffee shop site with a working cart.",
     image: "/images/projects/beans-place.png",
+    href: "https://the-beans-place-two.vercel.app/",
     technologies: ["React", "Tailwind CSS"],
   },
   {
@@ -46,6 +50,7 @@ const projects: Project[] = [
     title: "Vintage Barbershop",
     description: "A website for a vintage-style barbershop.",
     image: "/images/projects/barbershop.png",
+    href: "https://barbershop-website-three-inky.vercel.app/",
     technologies: ["HTML", "JavaScript"],
   },
   {
@@ -53,6 +58,7 @@ const projects: Project[] = [
     title: "Furniture Website",
     description: "A furniture and landscape services site.",
     image: "/images/projects/furniture.png",
+    href: "https://furniture-website-plum-psi.vercel.app/",
     technologies: ["HTML", "CSS"],
   },
 ];
@@ -106,6 +112,12 @@ function ProjectCard({
         <span className="project-placeholder">
           {"</>"}
         </span>
+
+        {active && (
+          <span className="project-visit" aria-hidden="true">
+            Visit ↗
+          </span>
+        )}
 
         {active && project.video && (
           <video
@@ -169,6 +181,25 @@ export default function ProjectDeck() {
   /* ========================================
      SELECT OR RELEASE A CARD
   ======================================== */
+
+  // Was the card already pulled out when this press started? On a phone the first tap
+  // pulls the card out and the second tap opens the site; with a mouse, hovering pulls
+  // it out, so one click opens the site.
+  const pressedSelectedRef = useRef(false);
+
+  const openProject = (index: number, event: MouseEvent) => {
+    // detail is 0 for keyboard presses (Enter / Space), which have no pointerdown.
+    const ready =
+      event.detail === 0
+        ? activeRef.current === index
+        : pressedSelectedRef.current;
+
+    selectCard(index);
+
+    if (ready) {
+      window.open(projects[index].href, "_blank", "noopener,noreferrer");
+    }
+  };
 
   const selectCard = (index: number | null) => {
     activeRef.current = index;
@@ -367,7 +398,7 @@ export default function ProjectDeck() {
                   <button
                     type="button"
                     className="deck-card-hitbox"
-                    aria-label={`Preview ${project.title}`}
+                    aria-label={`${project.title}: open the live site in a new tab`}
                     aria-pressed={selected}
                     onMouseEnter={() => selectCard(index)}
                     onFocus={(event) => {
@@ -380,7 +411,11 @@ export default function ProjectDeck() {
                       }
                     }}
                     onBlur={() => selectCard(null)}
-                    onClick={() => selectCard(index)}
+                    onPointerDown={() => {
+                      pressedSelectedRef.current =
+                        activeRef.current === index;
+                    }}
+                    onClick={(event) => openProject(index, event)}
                   />
 
                   {/* VISIBLE CARD */}

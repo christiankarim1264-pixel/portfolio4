@@ -62,11 +62,13 @@ const portraits = [
     position: 80,
   },
   {
-    src: "/images/about/about-3.jpg",
+    src: "/images/about/about-3-v2.jpg",
     alt: "Christian in Marine Corps dress blues at a formal event",
     offset: 0,
     speed: -55,
     position: 30,
+    // Keep the photo's right edge (just past my ear) in view, so the box shows as much of my date as fits.
+    alignX: "100%",
   },
   {
     src: "/images/about/about-4.jpg",
@@ -405,6 +407,9 @@ export default function AboutMe() {
                         10vw
                       "
                       className="about-portrait-image"
+                      style={{
+                        objectPosition: `${portrait.alignX ?? "50%"} var(--portrait-position, 50%)`,
+                      }}
                     />
 
                     <div className="about-image-overlay" />
