@@ -18,9 +18,9 @@ const spaceMono = Space_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Portfolio | Software Developer",
+  title: "Christian Karim | Software Developer",
   description:
-    "Professional software development portfolio showcasing modern web applications, AI integrations, and technology solutions.",
+    "Portfolio of Christian Karim, software developer and U.S. Marine Corps veteran: projects built with React, Next.js and TypeScript.",
 };
 
 export default function RootLayout({

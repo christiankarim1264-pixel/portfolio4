@@ -13,76 +13,77 @@ import {
   useId,
 } from "react";
 
+// One stop per year. Ages assume a 2003 birth year.
 const milestones = [
   {
     age: 17,
     year: 2020,
-    title: "The beginning of my development journey.",
+    title: "Writing code for real clients.",
     description:
-      "Started exploring programming, web development, and technology.",
-    milestone: "First Lines of Code",
-    details: "Learned the foundations of software development.",
-    skills: ["HTML", "CSS"],
+      "In November 2020 I started freelancing as a developer contractor with Era Solutions LLC, building web platforms with React and Next.js.",
+    milestone: "Developer Contractor",
+    details: "Joined Era Solutions LLC as a remote freelance developer.",
+    skills: ["JavaScript", "React", "Next.js"],
   },
   {
     age: 18,
     year: 2021,
-    title: "Turning curiosity into technical skills.",
+    title: "Graduation, then a new direction.",
     description:
-      "Started building interactive websites and learning programming logic.",
-    milestone: "Interactive Web Development",
-    details: "Built responsive websites and interactive applications.",
-    skills: ["JavaScript", "Git"],
+      "I graduated from Strongsville High School and did one semester at Cuyahoga Community College before deciding to join the Marine Corps.",
+    milestone: "Class of 2021",
+    details: "Strongsville High School, then Cuyahoga Community College.",
+    skills: ["Strongsville HS", "Tri-C"],
   },
   {
     age: 19,
     year: 2022,
-    title: "Moving beyond the frontend.",
+    title: "Earning the title of Marine.",
     description:
-      "Expanded into databases, backend development, and application architecture.",
-    milestone: "Full Stack Development",
-    details: "Connected frontend applications to backend services.",
-    skills: ["React", "Node.js", "SQL"],
+      "I shipped out to boot camp at Parris Island in January, then went through Marine combat training at Camp Geiger and air traffic control school in Pensacola before arriving at MCAS Yuma.",
+    milestone: "U.S. Marine Corps",
+    details: "Parris Island, Camp Geiger, Pensacola, then my first duty station in Yuma, Arizona.",
+    skills: ["Boot Camp", "ATC School", "MCAS Yuma"],
   },
   {
     age: 20,
     year: 2023,
-    title: "Building applications for real-world users.",
+    title: "Training the next controllers.",
     description:
-      "Developed and deployed full stack applications from concept to production.",
-    milestone: "First Production App",
-    details: "Delivered an application from initial design to deployment.",
-    skills: ["React", "API", "PostgreSQL"],
+      "I became an on-the-job training instructor (OJTI) at the air traffic control facility at MCAS Yuma, teaching new controllers on live traffic.",
+    milestone: "OJTI",
+    details: "Became an on-the-job training instructor at the ATC facility.",
+    skills: ["OJTI", "Instruction", "Live Traffic"],
   },
   {
     age: 21,
     year: 2024,
-    title: "Engineering scalable digital solutions.",
+    title: "Promoted to Corporal.",
     description:
-      "Focused on application performance, cloud infrastructure, and automation.",
-    milestone: "Cloud Engineering",
-    details: "Integrated cloud services into modern software applications.",
-    skills: ["Azure", "Cloud", "API"],
+      "In May 2024 I picked up Corporal, becoming a non-commissioned officer responsible for leading and mentoring junior Marines.",
+    milestone: "Corporal (E-4)",
+    details: "Picked up Corporal in May 2024.",
+    skills: ["Corporal", "NCO", "Leadership"],
   },
   {
     age: 22,
     year: 2025,
-    title: "Connecting artificial intelligence with software.",
+    title: "Back in the classroom.",
     description:
-      "Started integrating intelligent systems into application workflows.",
-    milestone: "Artificial Intelligence",
-    details: "Developed AI-powered tools and automated workflows.",
-    skills: ["Python", "OpenAI", "AI"],
+      "In fall 2025 I started classes at Arizona Western College while serving, completing 9 credit hours across the fall 2025 and spring 2026 semesters.",
+    milestone: "Arizona Western College",
+    details: "9 credit hours across fall 2025 and spring 2026.",
+    skills: ["College", "9 Credit Hours"],
   },
   {
     age: 23,
     year: 2026,
-    title: "Building the next generation of intelligent applications.",
+    title: "From the tower to full-time development.",
     description:
-      "Combining full stack engineering, artificial intelligence, and modern application architecture.",
-    milestone: "AI Platform Development",
-    details: "Engineering intelligent software solutions for real-world challenges.",
-    skills: ["AI/ML", "Full Stack", "Cloud"],
+      "I picked up Sergeant in March, earned COITB certifications in HTML & CSS, JavaScript, MySQL and React, built my wedding website and an interactive 3D portfolio, and was honorably discharged in December.",
+    milestone: "Software Developer",
+    details: "Promoted to Sergeant, four COITB certifications, two new full-stack projects, and an honorable discharge.",
+    skills: ["React", "Next.js", "TypeScript"],
   },
 ];
 
@@ -298,7 +299,7 @@ const path = `M 0 ${centerY} ${wavePath}`;
           <span>CAREER JOURNEY</span>
 
           <span>
-            SOFTWARE ENGINEERING · AI · INNOVATION
+            SOFTWARE DEVELOPMENT · U.S. MARINE CORPS
           </span>
 
           <span className="timeline-status">

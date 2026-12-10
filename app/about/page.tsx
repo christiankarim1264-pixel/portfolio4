@@ -3,9 +3,9 @@ import Navbar from "../components/Navbar";
 import AboutMe from "../components/AboutMe";
 
 export const metadata: Metadata = {
-  title: "About Me | Developer Portfolio",
+  title: "About Me | Christian Karim",
   description:
-    "Discover my journey, passion for software engineering, and approach to technology.",
+    "Christian Karim: software developer from Cleveland, Ohio, and U.S. Marine Corps veteran who served as an air traffic controller.",
 };
 
 export default function AboutPage() {

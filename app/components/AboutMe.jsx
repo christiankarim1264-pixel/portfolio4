@@ -10,23 +10,23 @@ const chapters = [
     title: "Building with",
     accent: "purpose.",
     description:
-      "I am a software developer who enjoys turning ideas into meaningful digital experiences. My passion is creating applications that combine modern technology, thoughtful design, and practical solutions.",
+      "I'm Christian Karim, a software developer and U.S. Marine Corps veteran from Cleveland, Ohio, now living in Arizona. I build modern web applications with React, Next.js and TypeScript, from the first sketch to a live site.",
   },
   {
     number: "02",
     label: "MY APPROACH",
-    title: "From ideas to",
-    accent: "production.",
+    title: "No room for",
+    accent: "mistakes.",
     description:
-      "I enjoy the entire development process, from planning and designing an application to writing code, integrating technologies, and deploying solutions for real-world users.",
+      "As an air traffic controller, there was no room for mistakes, and every action I took had to be backed by the rules and publications. I bring that same attention to detail to code: debugging, testing and following best practices until it works for real users.",
   },
   {
     number: "03",
-    label: "MY MINDSET",
-    title: "Always",
-    accent: "exploring.",
+    label: "MY SERVICE",
+    title: "Five years",
+    accent: "in uniform.",
     description:
-      "Technology never stops evolving, and neither should I. I continuously explore new frameworks, artificial intelligence, development tools, and emerging technologies.",
+      "I shipped out to boot camp at Parris Island in January 2022 and served as an air traffic controller at MCAS Yuma, Arizona. As a Sergeant, I trained 18 controllers to full qualification and mentored more than 25 Marines. I was honorably discharged in December 2026.",
   },
   {
     number: "04",
@@ -34,7 +34,7 @@ const chapters = [
     title: "Beyond the",
     accent: "keyboard.",
     description:
-      "Outside of software development, I enjoy discovering new experiences, connecting with people, and challenging myself to grow both personally and professionally.",
+      "My favorite hobbies are chess, basketball, video games, and hiking. I even built a chess bot that mimics my own playing style for my 3D portfolio, so see if you can beat me at christiankarim.dev.",
   },
   {
     number: "05",
@@ -42,42 +42,42 @@ const chapters = [
     title: "What's",
     accent: "next?",
     description:
-      "My goal is to continue building innovative applications, solving complex problems, and contributing to technology that makes a meaningful difference.",
+      "With my service complete, I'm focused on software development full time: building projects, earning certifications (COITB HTML & CSS, JavaScript, MySQL and React in 2026), and finding a team to build with. I also plan on pursuing a college degree, taking classes in my freetime.",
   },
 ];
 
 const portraits = [
   {
     src: "/images/about/about-1.jpg",
-    alt: "Personal portrait one",
+    alt: "Christian holding his Marine Corps shadow box",
     offset: 55,
     speed: -120,
     position: 20,
   },
   {
     src: "/images/about/about-2.jpg",
-    alt: "Personal portrait two",
+    alt: "Christian playing chess at a chess club",
     offset: -35,
     speed: 100,
     position: 80,
   },
   {
     src: "/images/about/about-3.jpg",
-    alt: "Personal portrait three",
+    alt: "Christian in Marine Corps dress blues at a formal event",
     offset: 0,
     speed: -55,
     position: 30,
   },
   {
     src: "/images/about/about-4.jpg",
-    alt: "Personal portrait four",
+    alt: "Christian wading through a river in a slot canyon",
     offset: -35,
     speed: 110,
     position: 80,
   },
   {
     src: "/images/about/about-5.jpg",
-    alt: "Personal portrait five",
+    alt: "Christian and a teammate holding a trophy on a field at night",
     offset: 65,
     speed: -140,
     position: 20,

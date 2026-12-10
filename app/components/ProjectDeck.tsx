@@ -8,70 +8,52 @@ import type { CSSProperties } from "react";
    PROJECT DATA
 ======================================== */
 
-const projects = [
+// video is optional: add a short muted .mp4 (e.g. /videos/projects/wedding.mp4) to play it on hover
+type Project = {
+  id: number;
+  title: string;
+  description: string;
+  image: string;
+  video?: string;
+  technologies: string[];
+};
+
+// Keep titles to one line and descriptions short (about 45 characters): the cards are small.
+const projects: Project[] = [
   {
     id: 1,
-    title: "Executive360",
-    description: "AI-powered desktop assistant.",
-    image: "/images/projects/executive360.jpg",
-    video: "/videos/projects/executive360.mp4",
-    technologies: ["TypeScript", "AI"],
+    title: "3D Portfolio",
+    description: "A 3D office with a chess bot that plays like me.",
+    image: "/images/projects/3d-portfolio.png",
+    technologies: ["Next.js", "Spline"],
   },
   {
     id: 2,
-    title: "COITB Portal",
-    description: "Professional certification platform.",
-    image: "/images/projects/coitb.jpg",
-    video: "/videos/projects/coitb.mp4",
-    technologies: ["React", "API"],
+    title: "Wedding Website",
+    description: "Live on Vercel, with RSVPs saved in Neon.",
+    image: "/images/projects/wedding.png",
+    technologies: ["Next.js", "Neon", "Vercel"],
   },
   {
     id: 3,
-    title: "Era Academy",
-    description: "Technology training platform.",
-    image: "/images/projects/academy.jpg",
-    video: "/videos/projects/academy.mp4",
-    technologies: ["React", "Vite"],
+    title: "The Beans Place",
+    description: "A coffee shop site with a working cart.",
+    image: "/images/projects/beans-place.png",
+    technologies: ["React", "Tailwind CSS"],
   },
   {
     id: 4,
-    title: "Project Four",
-    description: "Future project showcase.",
-    image: "/images/projects/project4.jpg",
-    video: "/videos/projects/project4.mp4",
-    technologies: ["Next.js", "React"],
+    title: "Vintage Barbershop",
+    description: "A website for a vintage-style barbershop.",
+    image: "/images/projects/barbershop.png",
+    technologies: ["HTML", "JavaScript"],
   },
   {
     id: 5,
-    title: "Project Five",
-    description: "Future project showcase.",
-    image: "/images/projects/project5.jpg",
-    video: "/videos/projects/project5.mp4",
-    technologies: ["Python", "API"],
-  },
-  {
-    id: 6,
-    title: "Project Six",
-    description: "Future project showcase.",
-    image: "/images/projects/project6.jpg",
-    video: "/videos/projects/project6.mp4",
-    technologies: ["SQL", "Node.js"],
-  },
-  {
-    id: 7,
-    title: "Project Seven",
-    description: "Future project showcase.",
-    image: "/images/projects/project7.jpg",
-    video: "/videos/projects/project7.mp4",
-    technologies: ["React", "CSS"],
-  },
-  {
-    id: 8,
-    title: "Project Eight",
-    description: "Future project showcase.",
-    image: "/images/projects/project8.jpg",
-    video: "/videos/projects/project8.mp4",
-    technologies: ["Next.js", "AI"],
+    title: "Furniture Website",
+    description: "A furniture and landscape services site.",
+    image: "/images/projects/furniture.png",
+    technologies: ["HTML", "CSS"],
   },
 ];
 
@@ -83,7 +65,7 @@ function ProjectCard({
   project,
   active,
 }: {
-  project: (typeof projects)[number];
+  project: Project;
   active: boolean;
 }) {
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -125,7 +107,7 @@ function ProjectCard({
           {"</>"}
         </span>
 
-        {active && (
+        {active && project.video && (
           <video
             ref={videoRef}
             className={`project-video ${

@@ -2234,6 +2234,645 @@ html {
 }
 
 /* ========================================
+   DESKTOP TIMELINE
+   The phone layout (max-width: 768px, below) comes later in this file, so it overrides these rules on small screens.
+======================================== */
+
+/* HEADER: label · subtitle · status, spread across the top */
+
+.timeline-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+
+  padding-bottom: 18px;
+  margin-bottom: 30px;
+
+  border-bottom: 1px solid rgba(229, 185, 141, 0.25);
+
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--tan);
+}
+
+.timeline-header > span:nth-child(2) {
+  color: rgba(245, 235, 224, 0.55);
+}
+
+.timeline-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.timeline-status i {
+  width: 8px;
+  height: 8px;
+
+  border-radius: 50%;
+  background: var(--tan);
+  box-shadow: 0 0 10px var(--tan);
+
+  animation: timelinePulse 2.4s ease-in-out infinite;
+}
+
+/* AGE SELECTOR: big number with the neighbors faded above and below */
+
+.timeline-number-selector {
+  position: relative;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  height: 480px;
+
+  outline: none;
+}
+
+.timeline-number-selector:focus-visible {
+  border-radius: 18px;
+  box-shadow: 0 0 0 2px var(--tan);
+}
+
+.timeline-number-window {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  width: 100%;
+  height: clamp(130px, 15vw, 270px);
+
+  overflow: hidden;
+}
+
+.timeline-age {
+  font-size: clamp(120px, 15vw, 270px);
+  text-align: center;
+  cursor: pointer;
+}
+
+.timeline-ghost-number {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  font-size: 64px;
+  color: var(--tan);
+  opacity: 0.15;
+
+  pointer-events: none;
+}
+
+.timeline-ghost-number.previous {
+  top: 58px;
+}
+
+.timeline-ghost-number.next {
+  bottom: 58px;
+}
+
+.timeline-number-arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  display: grid;
+  place-items: center;
+
+  width: 40px;
+  height: 40px;
+
+  border: 1px solid var(--tan);
+  border-radius: 50%;
+
+  background: var(--espresso);
+  color: var(--tan);
+
+  font-size: 16px;
+  line-height: 1;
+
+  cursor: pointer;
+  z-index: 5;
+
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.timeline-number-arrow:hover:not(:disabled) {
+  background: var(--tan);
+  color: var(--espresso);
+}
+
+.timeline-number-arrow.arrow-up {
+  top: 0;
+}
+
+.timeline-number-arrow.arrow-down {
+  bottom: 0;
+}
+
+.timeline-number-arrow:disabled {
+  opacity: 0.2;
+  cursor: default;
+}
+
+.timeline-number-hint {
+  position: absolute;
+  bottom: -30px;
+
+  width: 100%;
+
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-align: center;
+  color: rgba(245, 235, 224, 0.5);
+}
+
+/* the number rolls up or down when the age changes */
+
+.roll-up {
+  animation: timelineRollUp 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.roll-down {
+  animation: timelineRollDown 0.45s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* CAREER TEXT: a glassy card in the middle column */
+
+.timeline-description {
+  display: flex;
+  flex-direction: column;
+
+  padding: 34px;
+
+  border: 1px solid rgba(229, 185, 141, 0.25);
+  border-radius: 22px;
+
+  background: rgba(33, 23, 16, 0.3);
+  backdrop-filter: blur(6px);
+
+  animation: timelineFadeIn 0.5s ease;
+}
+
+.timeline-year {
+  margin-bottom: 18px;
+
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--tan);
+}
+
+.timeline-description h2 {
+  margin: 0;
+
+  font-size: clamp(30px, 3vw, 46px);
+  color: var(--white);
+}
+
+.timeline-description > p {
+  margin: 20px 0 28px;
+
+  font-size: 16px;
+  line-height: 1.7;
+  color: #e8d8c9;
+}
+
+.timeline-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.timeline-primary,
+.timeline-secondary {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+
+  min-height: 46px;
+  padding: 12px 22px;
+
+  border: 1px solid var(--tan);
+  border-radius: 50px;
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.timeline-primary {
+  background: var(--tan);
+  color: var(--espresso);
+}
+
+.timeline-secondary {
+  background: transparent;
+  color: var(--cream);
+}
+
+.timeline-primary:hover,
+.timeline-secondary:hover {
+  transform: translateY(-2px);
+}
+
+.timeline-secondary:hover {
+  background: rgba(229, 185, 141, 0.15);
+}
+
+.timeline-expanded-details {
+  margin-top: 24px;
+  padding: 4px 0 4px 18px;
+
+  border-left: 2px solid var(--tan);
+
+  animation: timelineFadeIn 0.35s ease;
+}
+
+.timeline-expanded-details h3 {
+  margin: 0 0 6px;
+
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--white);
+}
+
+.timeline-expanded-details p {
+  margin: 0;
+
+  font-size: 14px;
+  line-height: 1.6;
+  color: #e8d8c9;
+}
+
+/* FEATURED MILESTONE: light card on the right */
+
+.timeline-featured {
+  display: flex;
+  flex-direction: column;
+
+  padding: 18px;
+
+  border-radius: 20px;
+
+  background: linear-gradient(145deg, #fff4e7, #e5c5a6);
+  color: var(--espresso);
+
+  box-shadow: 0 20px 45px rgba(0, 0, 0, 0.25);
+
+  animation: timelineFadeIn 0.5s ease;
+}
+
+.timeline-featured-image {
+  position: relative;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  height: 170px;
+
+  border-radius: 12px;
+  overflow: hidden;
+
+  background: linear-gradient(135deg, #211710, #b58b65);
+}
+
+.timeline-featured-image > span {
+  position: relative;
+  z-index: 1;
+
+  font-family: var(--font-space-mono), monospace;
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--tan);
+}
+
+.timeline-featured-image small {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  z-index: 1;
+
+  font-family: var(--font-space-mono), monospace;
+  font-size: 11px;
+  letter-spacing: 2px;
+  color: var(--cream);
+}
+
+/* soft light sweeping across the picture box */
+.timeline-art-wave {
+  position: absolute;
+  inset: -40% -20%;
+
+  background: radial-gradient(ellipse at 30% 70%, rgba(229, 185, 141, 0.45), transparent 55%);
+
+  animation: timelineArtDrift 8s ease-in-out infinite alternate;
+}
+
+.timeline-featured-label {
+  margin: 18px 0 10px;
+
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--caramel);
+}
+
+.timeline-featured h3 {
+  margin: 0 0 10px;
+
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.2;
+}
+
+.timeline-featured p {
+  margin: 0 0 16px;
+
+  font-size: 14px;
+  line-height: 1.6;
+  color: #614b3a;
+}
+
+.timeline-technologies {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.timeline-technologies span {
+  padding: 6px 11px;
+
+  border: 1px solid rgba(140, 96, 65, 0.35);
+  border-radius: 30px;
+
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* WAVE NAVIGATION: the glowing line with one marker per year */
+
+.timeline-navigation {
+  margin-top: 50px;
+  padding-top: 28px;
+
+  border-top: 1px solid rgba(229, 185, 141, 0.3);
+}
+
+.timeline-navigation-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+
+  font-size: 11px;
+  letter-spacing: 3px;
+  color: var(--tan);
+}
+
+.timeline-wave-controls {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+
+  padding-top: 40px;
+}
+
+.timeline-wave-area {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+  height: 100px;
+
+  cursor: grab;
+  touch-action: pan-y;
+  outline: none;
+}
+
+.timeline-wave-area:active {
+  cursor: grabbing;
+}
+
+.timeline-wave-area:focus-visible {
+  border-radius: 12px;
+  box-shadow: 0 0 0 2px var(--tan);
+}
+
+.timeline-wave {
+  position: absolute;
+  inset: 0;
+
+  overflow: visible;
+  pointer-events: none;
+}
+
+.timeline-step-button {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 44px;
+  height: 44px;
+
+  border: 1px solid var(--tan);
+  border-radius: 50%;
+
+  background: transparent;
+  color: var(--cream);
+
+  font-size: 16px;
+
+  cursor: pointer;
+
+  transition: background 0.2s ease, color 0.2s ease, opacity 0.2s ease;
+}
+
+.timeline-step-button:hover:not(:disabled) {
+  background: var(--tan);
+  color: var(--espresso);
+}
+
+.timeline-step-button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+/* each marker's dot sits on the line (the line crosses the middle of the area at every marker) */
+.timeline-marker {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -7px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 0;
+  border: none;
+  background: transparent;
+
+  cursor: pointer;
+  z-index: 2;
+}
+
+.timeline-marker-dot {
+  width: 14px;
+  height: 14px;
+
+  border: 2px solid var(--tan);
+  border-radius: 50%;
+
+  background: var(--mocha);
+
+  transition: transform 0.25s ease, background 0.25s ease, box-shadow 0.25s ease;
+}
+
+.timeline-marker:hover .timeline-marker-dot {
+  transform: scale(1.25);
+}
+
+.timeline-marker-age {
+  margin-top: 14px;
+
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--cream);
+}
+
+.marker-completed .timeline-marker-dot {
+  background: var(--tan);
+}
+
+.marker-active .timeline-marker-dot {
+  background: #fff0d8;
+  box-shadow: 0 0 10px var(--tan), 0 0 22px var(--tan);
+  transform: scale(1.35);
+}
+
+.marker-active .timeline-marker-age {
+  color: var(--tan);
+}
+
+/* hover preview above a marker; the transform keeps it inside the line at both ends */
+.timeline-preview {
+  position: absolute;
+  bottom: calc(100% + 14px);
+  left: var(--preview-position);
+  transform: translateX(calc(-1 * var(--preview-position)));
+
+  display: flex;
+  gap: 12px;
+
+  width: 280px;
+  padding: 14px;
+
+  border-radius: 14px;
+
+  background: linear-gradient(145deg, #fff4e7, #e5c5a6);
+  color: var(--espresso);
+
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+
+  pointer-events: none;
+  z-index: 10;
+
+  animation: timelineFadeIn 0.2s ease;
+}
+
+.timeline-preview-icon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+
+  width: 42px;
+  height: 42px;
+
+  border-radius: 10px;
+
+  background: linear-gradient(135deg, #211710, #b58b65);
+  color: var(--tan);
+
+  font-family: var(--font-space-mono), monospace;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.timeline-preview small {
+  display: block;
+
+  font-size: 10px;
+  letter-spacing: 1px;
+  color: var(--caramel);
+}
+
+.timeline-preview strong {
+  display: block;
+  margin: 3px 0;
+
+  font-size: 14px;
+}
+
+.timeline-preview p {
+  margin: 0;
+
+  font-size: 12px;
+  line-height: 1.45;
+  color: #614b3a;
+}
+
+@keyframes timelinePulse {
+  50% {
+    opacity: 0.4;
+  }
+}
+
+@keyframes timelineRollUp {
+  from {
+    transform: translateY(45%);
+    opacity: 0;
+  }
+}
+
+@keyframes timelineRollDown {
+  from {
+    transform: translateY(-45%);
+    opacity: 0;
+  }
+}
+
+@keyframes timelineFadeIn {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+}
+
+@keyframes timelineArtDrift {
+  to {
+    transform: translate(10%, -8%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .timeline-status i,
+  .roll-up,
+  .roll-down,
+  .timeline-description,
+  .timeline-featured,
+  .timeline-expanded-details,
+  .timeline-art-wave,
+  .timeline-preview {
+    animation: none;
+  }
+}
+
+/* ========================================
    TABLET TIMELINE
 ======================================== */
 
@@ -3694,4 +4333,8 @@ html {
   .about-portrait:hover .about-portrait-image {
     transform: none;
   }
+}
+/* Photo 3: keep the right edge (just past the ear) in view so the left side shows as much of the date as fits */
+.portrait-3 .about-portrait-image {
+  object-position: 100% var(--portrait-position, 50%);
 }

@@ -77,24 +77,25 @@ export default function Hero() {
 
           <div className="hero-label">
             <span className="hero-line" />
-            PORTFOLIO
+            CHRISTIAN KARIM · SOFTWARE DEVELOPER
           </div>
 
           <h1>
             Building modern
             <br />
-            solutions with
+            web apps with
             <br />
-            Next.js, AI, and
+            React, Next.js, and
             <br />
-            <span>real-world impact.</span>
+            <span>Marine precision.</span>
           </h1>
 
           <p>
-            I design and develop high-performance web
-            applications that solve real problems,
-            with a focus on user experience,
-            scalability, and modern technologies.
+            I&apos;m Christian, a software developer and
+            U.S. Marine Corps veteran. I build responsive,
+            full-stack web applications, and bring the
+            attention to detail I learned as an air traffic
+            controller to every line of code.
           </p>
 
           {/* ========================================
@@ -319,7 +320,7 @@ export default function Hero() {
               <div className="coffee-surface" />
 
               <span className="cup-logo">
-                HG
+                CK
               </span>
 
             </div>
