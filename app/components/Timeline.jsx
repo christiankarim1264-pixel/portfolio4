@@ -17,7 +17,7 @@ import {
 const milestones = [
   {
     year: 2020,
-    title: "Writing code for real clients.",
+    title: "Started freelance work.",
     description:
       "In November 2020 I started freelancing as a developer contractor with Era Solutions LLC, building web platforms with React and Next.js.",
     milestone: "Developer Contractor",
@@ -71,7 +71,7 @@ const milestones = [
   },
   {
     year: 2026,
-    title: "From the tower to full-time development.",
+    title: "From controlling aircraft to full-time development.",
     description:
       "I picked up Sergeant in March, earned COITB certifications in HTML & CSS, JavaScript, MySQL and React, built my wedding website and an interactive 3D portfolio, and was honorably discharged in December.",
     milestone: "Software Developer",
