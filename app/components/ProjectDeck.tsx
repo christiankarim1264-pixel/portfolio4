@@ -25,7 +25,7 @@ const projects: Project[] = [
     id: 1,
     title: "3D Portfolio",
     description: "A 3D office with a chess bot that plays like me.",
-    image: "/images/projects/3d-portfolio.png",
+    image: "/images/projects/3d-portfolio.webp",
     href: "https://christiankarim.dev",
     technologies: ["Next.js", "Spline"],
   },
@@ -33,7 +33,7 @@ const projects: Project[] = [
     id: 2,
     title: "Wedding Website",
     description: "Live on Vercel, with RSVPs saved in Neon.",
-    image: "/images/projects/wedding.png",
+    image: "/images/projects/wedding.webp",
     href: "https://christianandraakel.com",
     technologies: ["Next.js", "Neon", "Vercel"],
   },
@@ -41,7 +41,7 @@ const projects: Project[] = [
     id: 3,
     title: "The Beans Place",
     description: "A coffee shop site with a working cart.",
-    image: "/images/projects/beans-place.png",
+    image: "/images/projects/beans-place.webp",
     href: "https://the-beans-place-two.vercel.app/",
     technologies: ["React", "Tailwind CSS"],
   },
@@ -49,7 +49,7 @@ const projects: Project[] = [
     id: 4,
     title: "Vintage Barbershop",
     description: "A website for a vintage-style barbershop.",
-    image: "/images/projects/barbershop.png",
+    image: "/images/projects/barbershop.webp",
     href: "https://barbershop-website-three-inky.vercel.app/",
     technologies: ["HTML", "JavaScript"],
   },
@@ -57,7 +57,7 @@ const projects: Project[] = [
     id: 5,
     title: "Furniture Website",
     description: "A furniture and landscape services site.",
-    image: "/images/projects/furniture.png",
+    image: "/images/projects/furniture.webp",
     href: "https://furniture-website-plum-psi.vercel.app/",
     technologies: ["HTML", "CSS"],
   },
@@ -205,6 +205,30 @@ export default function ProjectDeck() {
     activeRef.current = index;
     setActiveCard(index);
   };
+
+  /* ========================================
+     TAP OUTSIDE TO CLOSE (PHONE SPOTLIGHT)
+  ======================================== */
+
+  useEffect(() => {
+    if (activeCard === null) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target as HTMLElement | null;
+
+      // Taps on the spotlight or on another card are handled by those elements.
+      if (target?.closest(".deck-spotlight, .deck-card-hitbox")) return;
+
+      activeRef.current = null;
+      setActiveCard(null);
+    };
+
+    document.addEventListener("pointerdown", handlePointerDown);
+
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+    };
+  }, [activeCard]);
 
   /* ========================================
      SCROLL ROTATION
@@ -363,7 +387,9 @@ export default function ProjectDeck() {
 
         {/* RIGHT SIDE - 3D ROTARY DECK */}
         <div
-          className="project-deck-stage"
+          className={`project-deck-stage ${
+            activeCard !== null ? "deck-has-selection" : ""
+          }`}
           onMouseLeave={() => selectCard(null)}
           onKeyDown={(event) => {
             if (event.key === "Escape") {
@@ -410,7 +436,12 @@ export default function ProjectDeck() {
                         selectCard(index);
                       }
                     }}
-                    onBlur={() => selectCard(null)}
+                    onBlur={(event) => {
+                      // Moving to the phone spotlight card keeps the card selected.
+                      const next = event.relatedTarget as HTMLElement | null;
+                      if (next?.closest(".deck-spotlight")) return;
+                      selectCard(null);
+                    }}
                     onPointerDown={() => {
                       pressedSelectedRef.current =
                         activeRef.current === index;
@@ -435,6 +466,27 @@ export default function ProjectDeck() {
             })}
 
           </div>
+
+          {/* PHONES ONLY: the tapped card, flat and full size above the
+              deck so no other card can cover it. Tapping it opens the site. */}
+          {activeCard !== null && (
+            <a
+              key={projects[activeCard].id}
+              className="deck-spotlight"
+              href={projects[activeCard].href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${projects[activeCard].title}: open the live site in a new tab`}
+            >
+              <ProjectCard
+                project={projects[activeCard]}
+                active={false}
+              />
+              <span className="deck-spotlight-visit" aria-hidden="true">
+                Tap to visit ↗
+              </span>
+            </a>
+          )}
 
         </div>
 

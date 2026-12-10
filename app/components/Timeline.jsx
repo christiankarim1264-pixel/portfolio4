@@ -13,10 +13,9 @@ import {
   useId,
 } from "react";
 
-// One stop per year. Ages assume a 2003 birth year.
+// One stop per year.
 const milestones = [
   {
-    age: 17,
     year: 2020,
     title: "Writing code for real clients.",
     description:
@@ -26,7 +25,6 @@ const milestones = [
     skills: ["JavaScript", "React", "Next.js"],
   },
   {
-    age: 18,
     year: 2021,
     title: "Graduation, then a new direction.",
     description:
@@ -36,7 +34,6 @@ const milestones = [
     skills: ["Strongsville HS", "Tri-C"],
   },
   {
-    age: 19,
     year: 2022,
     title: "Earning the title of Marine.",
     description:
@@ -46,7 +43,6 @@ const milestones = [
     skills: ["Boot Camp", "ATC School", "MCAS Yuma"],
   },
   {
-    age: 20,
     year: 2023,
     title: "Training the next controllers.",
     description:
@@ -56,7 +52,6 @@ const milestones = [
     skills: ["OJTI", "Instruction", "Live Traffic"],
   },
   {
-    age: 21,
     year: 2024,
     title: "Promoted to Corporal.",
     description:
@@ -66,7 +61,6 @@ const milestones = [
     skills: ["Corporal", "NCO", "Leadership"],
   },
   {
-    age: 22,
     year: 2025,
     title: "Back in the classroom.",
     description:
@@ -76,7 +70,6 @@ const milestones = [
     skills: ["College", "9 Credit Hours"],
   },
   {
-    age: 23,
     year: 2026,
     title: "From the tower to full-time development.",
     description:
@@ -312,17 +305,17 @@ const path = `M 0 ${centerY} ${wavePath}`;
 
         <div className="timeline-main">
 
-          {/* ANIMATED AGE SELECTOR */}
+          {/* ANIMATED YEAR SELECTOR */}
 
           <div
             className="timeline-number-selector"
             ref={numberRef}
             tabIndex={0}
             role="slider"
-            aria-label="Career age"
-            aria-valuemin={milestones[0].age}
-            aria-valuemax={milestones[lastIndex].age}
-            aria-valuenow={active.age}
+            aria-label="Career year"
+            aria-valuemin={milestones[0].year}
+            aria-valuemax={milestones[lastIndex].year}
+            aria-valuenow={active.year}
             onKeyDown={handleKeyDown}
           >
             <button
@@ -332,30 +325,30 @@ const path = `M 0 ${centerY} ${wavePath}`;
               onClick={() =>
                 selectMilestone(activeIndex - 1)
               }
-              aria-label="Previous age"
+              aria-label="Previous year"
             >
               ⌃
             </button>
 
             <span className="timeline-ghost-number previous">
-              {milestones[activeIndex - 1]?.age ?? ""}
+              {milestones[activeIndex - 1]?.year ?? ""}
             </span>
 
             <div className="timeline-number-window">
               <div
-                key={active.age}
+                key={active.year}
                 className={`timeline-age roll-${direction}`}
                 onClick={() =>
                   selectMilestone(activeIndex + 1)
                 }
                 aria-hidden="true"
               >
-                {active.age}
+                {active.year}
               </div>
             </div>
 
             <span className="timeline-ghost-number next">
-              {milestones[activeIndex + 1]?.age ?? ""}
+              {milestones[activeIndex + 1]?.year ?? ""}
             </span>
 
             <button
@@ -365,7 +358,7 @@ const path = `M 0 ${centerY} ${wavePath}`;
               onClick={() =>
                 selectMilestone(activeIndex + 1)
               }
-              aria-label="Next age"
+              aria-label="Next year"
             >
               ⌄
             </button>
@@ -383,7 +376,7 @@ const path = `M 0 ${centerY} ${wavePath}`;
             aria-live="polite"
           >
             <div className="timeline-year">
-              AGE {active.age} · {active.year}
+              {active.year}
 
               {activeIndex === lastIndex && " · NOW"}
             </div>
@@ -470,8 +463,8 @@ const path = `M 0 ${centerY} ${wavePath}`;
             <span>DRAG THROUGH THE YEARS</span>
 
             <span>
-              {milestones[0].age} →{" "}
-              {milestones[lastIndex].age}
+              {milestones[0].year} →{" "}
+              {milestones[lastIndex].year}
             </span>
           </div>
 
@@ -495,9 +488,9 @@ const path = `M 0 ${centerY} ${wavePath}`;
               tabIndex={0}
               role="slider"
               aria-label="Career timeline"
-              aria-valuemin={milestones[0].age}
-              aria-valuemax={milestones[lastIndex].age}
-              aria-valuenow={active.age}
+              aria-valuemin={milestones[0].year}
+              aria-valuemax={milestones[lastIndex].year}
+              aria-valuenow={active.year}
               onKeyDown={handleKeyDown}
               onPointerDown={handlePointerDown}
               onPointerMove={handlePointerMove}
@@ -522,7 +515,7 @@ const path = `M 0 ${centerY} ${wavePath}`;
 
                   <div>
                     <small>
-                      AGE {preview.age} · {preview.year}
+                      {preview.year}
                     </small>
 
                     <strong>{preview.milestone}</strong>
@@ -613,12 +606,12 @@ const path = `M 0 ${centerY} ${wavePath}`;
                 />
               </svg>
 
-              {/* INDIVIDUAL AGE MARKERS */}
+              {/* INDIVIDUAL YEAR MARKERS */}
 
               {milestones.map((item, index) => (
                 <button
                   type="button"
-                  key={item.age}
+                  key={item.year}
                   className={[
                     "timeline-marker",
                     index <= activeIndex
@@ -649,7 +642,7 @@ const path = `M 0 ${centerY} ${wavePath}`;
                   onBlur={() =>
                     setHoverIndex(null)
                   }
-                  aria-label={`Age ${item.age}, ${item.year}`}
+                  aria-label={`${item.year}`}
                   aria-current={
                     index === activeIndex
                       ? "step"
@@ -659,7 +652,7 @@ const path = `M 0 ${centerY} ${wavePath}`;
                   <span className="timeline-marker-dot" />
 
                   <span className="timeline-marker-age">
-                    {item.age}
+                    {item.year}
                   </span>
                 </button>
               ))}

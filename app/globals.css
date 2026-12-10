@@ -761,7 +761,7 @@ a {
 }
 
 .timeline-age {
-  font-size: clamp(120px, 20vw, 380px);
+  font-size: clamp(70px, 9vw, 170px);
   font-weight: 900;
   line-height: 0.9;
   letter-spacing: -0.075em;
@@ -2301,7 +2301,7 @@ html {
 }
 
 .timeline-age {
-  font-size: clamp(120px, 15vw, 270px);
+  font-size: clamp(70px, 8vw, 150px);
   text-align: center;
   cursor: pointer;
 }
@@ -2311,7 +2311,7 @@ html {
   left: 50%;
   transform: translateX(-50%);
 
-  font-size: 64px;
+  font-size: 38px;
   color: var(--sky);
   opacity: 0.15;
 
@@ -2979,7 +2979,7 @@ html {
   }
 
   .timeline-age {
-    font-size: clamp(130px, 45vw, 230px);
+    font-size: clamp(70px, 24vw, 120px);
 
     font-weight: 900;
     line-height: 0.9;
@@ -2994,7 +2994,7 @@ html {
 
     transform: translateX(-50%);
 
-    font-size: 65px;
+    font-size: 36px;
     font-weight: 900;
 
     opacity: 0.15;
@@ -4561,4 +4561,211 @@ html {
   font-size: 9px;
   font-weight: 700;
   letter-spacing: 0.5px;
+}
+
+/* ========================================
+   PHONE PROJECT CARDS
+   The deck cards are too small on phones for all their text, and a pulled-out card
+   stays inside the 3D stack where nearer cards can cover it. So on phones:
+   - deck cards show only the number, picture and title;
+   - a tapped card appears as a flat, full-size "spotlight" copy above the deck.
+======================================== */
+
+.deck-spotlight {
+  display: none;
+}
+
+@media (max-width: 600px) {
+
+  .project-card-content p,
+  .project-technologies {
+    display: none;
+  }
+
+  .project-card-content h3 {
+    font-size: 11px;
+    margin: 0;
+  }
+
+  /* Leave the tapped card in its place in the stack, just faded out. */
+  .deck-card-selected .deck-card-face {
+    transform: rotateY(90deg);
+    opacity: 0.25;
+  }
+
+  .deck-has-selection .deck-card-position:not(.deck-card-selected) .deck-card-face {
+    opacity: 0.55;
+  }
+
+  .deck-card-face {
+    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease;
+  }
+
+  .deck-spotlight {
+    display: block;
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    z-index: 200;
+
+    width: min(240px, 72vw);
+    height: 300px;
+
+    color: inherit;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+
+    transform: translate(-50%, -50%);
+    animation: deck-spotlight-in 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .deck-spotlight .project-card {
+    padding: 14px;
+    border-color: var(--sky);
+    box-shadow:
+      0 0 14px rgba(0, 168, 232, 0.35),
+      0 25px 50px rgba(0, 23, 31, 0.3);
+  }
+
+  /* Full text again inside the spotlight card. */
+  .deck-spotlight .project-card-content p {
+    display: block;
+    font-size: 13px;
+  }
+
+  .deck-spotlight .project-technologies {
+    display: flex;
+  }
+
+  .deck-spotlight .project-technologies span {
+    font-size: 10px;
+    padding: 3px 8px;
+  }
+
+  .deck-spotlight .project-card-content h3 {
+    font-size: 17px;
+    margin: 0 0 7px;
+  }
+
+  .deck-spotlight-visit {
+    position: absolute;
+    left: 50%;
+    bottom: -46px;
+
+    padding: 8px 16px;
+
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--sky);
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+
+    transform: translateX(-50%);
+  }
+
+  .deck-spotlight:focus-visible {
+    outline: 3px solid var(--deep);
+    outline-offset: 6px;
+    border-radius: 14px;
+  }
+}
+
+@keyframes deck-spotlight-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -46%) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .deck-spotlight {
+    animation: none;
+  }
+}
+
+/* ========================================
+   SHORT CARDS: HIDE THE TAGS
+   On tablets and small laptops (about 700-1100px wide) the cards are too short
+   for the picture, title, description AND tags, so the tags spilled out.
+   Each card measures its inside height (without padding) and drops the tags below 210px.
+======================================== */
+
+.project-card {
+  container-type: size;
+}
+
+@container (max-height: 210px) {
+  .project-technologies {
+    display: none;
+  }
+}
+
+/* ========================================
+   PAGE NOT FOUND (404)
+======================================== */
+
+.not-found-page {
+  display: flex;
+  align-items: center;
+
+  min-height: 100svh;
+  padding: 140px 7% 80px;
+
+  color: var(--white);
+
+  background:
+    radial-gradient(ellipse at 90% 25%, rgba(0, 168, 232, 0.35), transparent 45%),
+    linear-gradient(125deg, #00171F 0%, #00171F 30%, #003459 100%);
+}
+
+.not-found-content h1 {
+  margin: 0 0 24px;
+
+  font-family: var(--font-inter), Arial, sans-serif;
+  font-size: clamp(48px, 7vw, 110px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.06em;
+}
+
+.not-found-content h1 span {
+  color: var(--sky);
+}
+
+.not-found-content p {
+  max-width: 460px;
+  margin: 0 0 36px;
+
+  font-size: clamp(16px, 1.3vw, 20px);
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.not-found-home {
+  display: inline-block;
+  padding: 14px 28px;
+
+  border-radius: 999px;
+
+  background: var(--sky);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+
+  transition: background 0.3s ease, transform 0.3s ease;
+}
+
+.not-found-home:hover {
+  background: var(--white);
+  transform: translateY(-2px);
+}
+
+.not-found-home:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 4px;
 }

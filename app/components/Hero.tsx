@@ -145,10 +145,10 @@ export default function Hero() {
             RIGHT SIDE - INTERACTIVE LAPTOP
         ======================================== */}
 
+        {/* Decoration only: not focusable, and hidden from screen readers. */}
         <div
           className="hero-visual"
-          tabIndex={0}
-          aria-label="Laptop illustration with animated lighting and coffee steam"
+          aria-hidden="true"
         >
 
           {/* AMBIENT LIGHT */}
